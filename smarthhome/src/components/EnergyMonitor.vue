@@ -35,7 +35,7 @@ const draw = () => {
 };
 
 onMounted(() => draw());
-onUnmounted(() => cancelAnimationFrame(animationId)); // Importante para Actividad 5
+onUnmounted(() => cancelAnimationFrame(animationId));
 </script>
 
 <template>

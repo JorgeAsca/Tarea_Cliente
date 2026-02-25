@@ -1,85 +1,136 @@
 <script setup lang="ts">
-import { RouterLink, RouterView } from 'vue-router'
-import HelloWorld from './components/HelloWorld.vue'
+// Actividad 1
+import NightModeToggle from './components/NightModeToggle.vue'
+import LightDimmer from './components/LightDimmer.vue'
+import SyncStatus from './components/SyncStatus.vue'
+import SecurityAlert from './components/SecurityAlert.vue'
+// Actividad 2 y 3
+import WeatherWidget from './components/WeatherWidget.vue'
+import EnergyMonitor from './components/EnergyMonitor.vue'
+// Actividad 4
+import FeatureCard from './components/FeatureCard.vue'
+
+const features = [
+  { icon: '🔒', title: 'Seguridad Total', description: 'Cámaras y sensores activos 24/7 con IA.' },
+  { icon: '💡', title: 'Iluminación Inteligente', description: 'Ahorra energía con escenas automáticas.' },
+  { icon: '🌡️', title: 'Climatización', description: 'Tu casa a la temperatura ideal siempre.' }
+];
 </script>
 
 <template>
-  <header>
-    <img alt="Vue logo" class="logo" src="@/assets/logo.svg" width="125" height="125" />
+  <div class="app-container">
+    <header class="hero">
+      <div class="header-top">
+        <h1>SmartHome <span class="accent">OS</span></h1>
+        <NightModeToggle />
+      </div>
+      <p class="subtitle">Control total de tu hogar en la palma de tu mano.</p>
+    </header>
 
-    <div class="wrapper">
-      <HelloWorld msg="You did it!" />
+    <section class="features-section">
+      <div class="section-header">
+        <h2>Servicios Inteligentes</h2>
+        <p>Coreografía animada con GSAP e Intersection Observer </p>
+      </div>
+      <div class="features-grid">
+        <FeatureCard
+          v-for="(f, index) in features"
+          :key="index"
+          :icon="f.icon"
+          :title="f.title"
+          :description="f.description"
+        />
+      </div>
+    </section>
 
-      <nav>
-        <RouterLink to="/">Home</RouterLink>
-        <RouterLink to="/about">About</RouterLink>
-      </nav>
+    <div class="dashboard-main">
+      <aside class="controls-panel">
+        <div class="card">
+          <h3>Iluminación</h3>
+          <LightDimmer />
+        </div>
+        <div class="card">
+          <h3>Sincronización</h3>
+          <SyncStatus />
+        </div>
+        <div class="card">
+          <h3>Dron de Seguridad</h3>
+          <SecurityAlert />
+        </div>
+      </aside>
+
+      <main class="visuals-panel">
+        <div class="card">
+          <h3>Clima Exterior (SVG Animado)</h3>
+          <WeatherWidget />
+        </div>
+        <div class="card">
+          <h3>Consumo Real (API Canvas)</h3>
+          <EnergyMonitor />
+        </div>
+      </main>
     </div>
-  </header>
-
-  <RouterView />
+  </div>
 </template>
 
-<style scoped>
-header {
-  line-height: 1.5;
-  max-height: 100vh;
+<style>
+:root {
+  --primary: #3498db;
+  --bg: #f8fafc;
+  --text: #1e293b;
 }
 
-.logo {
-  display: block;
-  margin: 0 auto 2rem;
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
 }
 
-nav {
-  width: 100%;
-  font-size: 12px;
-  text-align: center;
+.app-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.accent { color: var(--primary); font-weight: bold; }
+
+.features-section {
+  margin: 4rem 0;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
   margin-top: 2rem;
 }
 
-nav a.router-link-exact-active {
-  color: var(--color-text);
+.dashboard-main {
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  gap: 2rem;
 }
 
-nav a.router-link-exact-active:hover {
-  background-color: transparent;
+.card {
+  background: white;
+  border-radius: 20px;
+  padding: 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
 }
 
-nav a {
-  display: inline-block;
-  padding: 0 1rem;
-  border-left: 1px solid var(--color-border);
+.visuals-panel .card {
+  height: fit-content;
 }
 
-nav a:first-of-type {
-  border: 0;
-}
-
-@media (min-width: 1024px) {
-  header {
-    display: flex;
-    place-items: center;
-    padding-right: calc(var(--section-gap) / 2);
-  }
-
-  .logo {
-    margin: 0 2rem 0 0;
-  }
-
-  header .wrapper {
-    display: flex;
-    place-items: flex-start;
-    flex-wrap: wrap;
-  }
-
-  nav {
-    text-align: left;
-    margin-left: -1rem;
-    font-size: 1rem;
-
-    padding: 1rem 0;
-    margin-top: 1rem;
-  }
+@media (max-width: 900px) {
+  .dashboard-main { grid-template-columns: 1fr; }
 }
 </style>
